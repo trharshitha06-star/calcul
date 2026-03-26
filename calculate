@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CGPA & SGPA Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 60px;
+      padding: 5px;
+      margin: 5px;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>SGPA & CGPA Calculator (8 Subjects)</h2>
+
+  <h3>Enter Grades (0-10)</h3>
+  <div id="subjects"></div>
+
+  <button onclick="calculateSGPA()">Calculate SGPA</button>
+
+  <div class="result" id="sgpaResult"></div>
+
+  <hr>
+
+  <h3>Enter Previous SGPA (for CGPA)</h3>
+  <input type="number" id="prevCgpa" placeholder="Prev CGPA" step="0.01">
+  <input type="number" id="semCount" placeholder="Semesters" min="1">
+
+  <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+  <div class="result" id="cgpaResult"></div>
+</div>
+
+<script>
+  const subjectContainer = document.getElementById("subjects");
+
+  // Create 8 subjects dynamically
+  for (let i = 1; i <= 8; i++) {
+    subjectContainer.innerHTML += `
+      <div>
+        Subject ${i}: 
+        <input type="number" id="grade${i}" min="0" max="10" step="0.1">
+      </div>
+    `;
+  }
+
+  function calculateSGPA() {
+    let total = 0;
+    let count = 0;
+
+    for (let i = 1; i <= 8; i++) {
+      let grade = parseFloat(document.getElementById(`grade${i}`).value);
+
+      if (!isNaN(grade)) {
+        total += grade;
+        count++;
+      }
+    }
+
+    if (count === 0) {
+      document.getElementById("sgpaResult").innerText = "Enter valid grades!";
+      return;
+    }
+
+    let sgpa = (total / count).toFixed(2);
+    document.getElementById("sgpaResult").innerText = "SGPA: " + sgpa;
+  }
+
+  function calculateCGPA() {
+    let prevCgpa = parseFloat(document.getElementById("prevCgpa").value);
+    let semCount = parseInt(document.getElementById("semCount").value);
+
+    let sgpaText = document.getElementById("sgpaResult").innerText;
+    let currentSgpa = parseFloat(sgpaText.replace("SGPA: ", ""));
+
+    if (isNaN(prevCgpa) || isNaN(semCount) || isNaN(currentSgpa)) {
+      document.getElementById("cgpaResult").innerText = "Enter all values correctly!";
+      return;
+    }
+
+    let cgpa = ((prevCgpa * semCount) + currentSgpa) / (semCount + 1);
+    document.getElementById("cgpaResult").innerText = "CGPA: " + cgpa.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
